@@ -9,7 +9,7 @@ class AppTheme {
   final String fontFamily;
 
   ThemeData lightTheme(ColorScheme? lightColorScheme) {
-    final ColorScheme scheme = lightColorScheme ?? ColorScheme.fromSeed(seedColor: const Color(0xFF293CA0));
+    final ColorScheme scheme = lightColorScheme ?? ColorScheme.fromSeed(seedColor: const Color(0xFF478FFF));
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
@@ -20,11 +20,11 @@ class AppTheme {
 
   ThemeData darkTheme(ColorScheme? darkColorScheme) {
     final ColorScheme scheme =
-        darkColorScheme ?? ColorScheme.fromSeed(seedColor: const Color(0xFF293CA0), brightness: Brightness.dark);
+        darkColorScheme ?? ColorScheme.fromSeed(seedColor: const Color(0xFF478FFF), brightness: Brightness.dark);
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: mode.trueBlack ? Colors.black : scheme.surface,
+      scaffoldBackgroundColor: mode.trueBlack ? Colors.black : const Color(0xFF080D17),
       fontFamily: fontFamily,
       extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.light},
     );
@@ -45,6 +45,7 @@ class AppTheme {
     return MaterialBasedCupertinoThemeData(
       materialTheme: defaultMaterialTheme.copyWith(
         cupertinoOverrideTheme: def.copyWith(
+          primaryColor: const Color(0xFF478FFF),
           textTheme: CupertinoTextThemeData(
             textStyle: def.textTheme.textStyle.copyWith(fontFamily: fontFamily),
             actionTextStyle: def.textTheme.actionTextStyle.copyWith(fontFamily: fontFamily),
@@ -56,7 +57,7 @@ class AppTheme {
             tabLabelTextStyle: def.textTheme.tabLabelTextStyle.copyWith(fontFamily: fontFamily),
           ).copyWith(),
           barBackgroundColor: def.barBackgroundColor,
-          scaffoldBackgroundColor: def.scaffoldBackgroundColor,
+          scaffoldBackgroundColor: isDark ? (mode.trueBlack ? Colors.black : const Color(0xFF080D17)) : def.scaffoldBackgroundColor,
         ),
       ),
     );
