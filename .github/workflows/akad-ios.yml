@@ -1,0 +1,40 @@
+name: AkadVPN iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/akad-ios.yml'
+permissions:
+  contents: read
+env:
+  CHANNEL: prod
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-flutter
+        with:
+          platform: ios
+          generated-code: 'false'
+      - name: Build unsigned device app
+        run: make ios-validate
+      - name: Package IPA and verify tunnel extension
+        shell: bash
+        run: |
+          set -euo pipefail
+          app=build/ios/iphoneos/Runner.app
+          test -f "$app/Info.plist"
+          test -d "$app/PlugIns"
+          find "$app/PlugIns" -name Info.plist -print
+          find "$app/PlugIns" -name '*.appex' | grep -q .
+          mkdir -p Payload out
+          ditto "$app" Payload/Runner.app
+          ditto -c -k --keepParent Payload out/AkadVPN-iOS-UNSIGNED.ipa
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AkadVPN-iOS-UNSIGNED
+          path: out/AkadVPN-iOS-UNSIGNED.ipa
+          if-no-files-found: error
+          retention-days: 14
